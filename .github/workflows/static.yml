@@ -1,6 +1,3 @@
-runs:
-  using: 'node24'
-  main: 'main.js'
 # Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 
