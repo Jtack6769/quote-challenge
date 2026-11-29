@@ -1,3 +1,6 @@
+runs:
+  using: 'node24'
+  main: 'main.js'
 - name: Deploy GitHub Runner to AWS (EC2)
   # You may pin to the exact commit or the version.
   # uses: bitovi/github-actions-deploy-github-runner-to-ec2@6e35bdc2c305bec7608655b84227b88ac75c5961
