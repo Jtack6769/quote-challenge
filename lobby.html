@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Art Deco Lobby — Quote Challenge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #12080a;
+      color: #f7efe6;
+      padding: 2rem;
+    }
+    .lobby {
+      max-width: 900px;
+      margin: 0 auto;
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: #1d0c10;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .nav-row a {
+      color: #12080a;
+      background: #e5b84b;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #291117;
+      border: 1px solid #8f2d3b;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .card a {
+      color: #ffd670;
+    }
+  </style>
+</head>
+<body>
+  <main class="lobby">
+    <h1>Grand Art Deco Lobby</h1>
+    <p>Choose your path: go left, go right, or head up the steps to the upper deck.</p>
+
+    <nav class="nav-row" aria-label="Lobby navigation">
+      <a href="one-player.html">← Go Left (1-Player)</a>
+      <a href="two-player.html">Go Right → (2-Player)</a>
+      <a href="#upper-deck">↑ Up the Steps (Star Trek)</a>
+    </nav>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Left Wing</h2>
+        <p>Head to the left side of the lobby.</p>
+        <a href="one-player.html">Open one-player.html</a>
+      </div>
+      <div class="card">
+        <h2>Right Wing</h2>
+        <p>Head to the right side of the lobby.</p>
+        <a href="two-player.html">Open two-player.html</a>
+      </div>
+      <div class="card" id="upper-deck">
+        <h2>Upper Deck — Star Trek</h2>
+        <p>Climb the grand stairs to the upper level.</p>
+        <a href="one-player.html">Enter Upper Deck</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
