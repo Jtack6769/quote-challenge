@@ -1,1 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Art Deco Cinema Lobby — Left, Right, or Up the Steps</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #070609;
+      --crimson-dark: #2c0409;
+      --crimson-rich: #6e0714;
+      --neon-red: #ff1f3d;
+      --warm-gold: #ffd479;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--obsidian);
+      color: #fbf7f2;
+      overflow-x: hidden;
+    }
+
+    .font-deco {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Gleaming Chrome Trim */
+    .chrome-trim {
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dce2e8 18%,
+        #798492 48%,
+        #f5f7fa 72%,
+        #4a535e 100%
+      );
+      box-shadow: 0 2px 14px rgba(255, 255, 255, 0.24), inset 0 1px 1px #ffffff;
+    }
+
+    .chrome-frame {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#120508, #120508) padding-box,
+        linear-gradient(135deg, #ffffff 0%, #9ba6b4 32%, #ff2644 68%, #ffd479 100%) border-box;
+    }
+
+    /* Crimson Velvet & Neon Accents */
+    .velvet-surface {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 31, 61, 0.28), transparent 68%),
+        linear-gradient(180deg, rgba(84, 7, 17, 0.92) 0%, rgba(22, 3, 6, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 18px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .neon-red {
+      color: #ff475e;
+      text-shadow:
+        0 0 8px rgba(255, 31, 61, 0.9),
+        0 0 24px rgba(255, 20, 45, 0.55);
+    }
+
+    .neon-gold {
+      color: #ffe39e;
+      text-shadow:
+        0 0 10px rgba(255, 212, 121, 0.8),
+        0 0 22px rgba(255, 165, 45, 0.35);
+    }
+
+    /* Glossy Wet-Marble Lobby Floor */
+    .glossy-lobby-floor {
+      background:
+        linear-gradient(180deg, rgba(255, 31, 61, 0.16) 0%, rgba(13, 6, 9, 0.96) 24%, #060508 100%);
+      position: relative;
+    }
+
+    .glossy-lobby-floor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 2px,
+          transparent 2px,
+          transparent 72px
+        ),
+        linear-gradient(
+          110deg,
+          transparent 22%,
+          rgba(255, 255, 255, 0.08) 38%,
+          transparent 52%,
+          rgba(255, 31, 61, 0.11) 70%,
+          transparent 86%
+        );
+    }
+
+    /* Glass Marquee Cage & Chaser Bulbs */
+    .glass-marquee-cage {
+      position: relative;
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 31, 61, 0.08) 72%, rgba(255, 255, 255, 0.14) 100%),
+        linear-gradient(180deg, #27040a 0%, #110205 55%, #230308 100%);
+      box-shadow:
+        0 0 36px rgba(255, 31, 61, 0.45),
+        0 18px 42px rgba(0, 0, 0, 0.9),
+        inset 0 0 24px rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-marquee-cage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 14%,
+        rgba(255, 255, 255, 0.22) 24%,
+        rgba(255, 255, 255, 0.05) 31%,
+        transparent 40%
+      );
+      z-index: 15;
+    }
+
+    .bulb-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      overflow: hidden;
+    }
+
+    .marquee-bulb {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 9999px;
+      background: #432512;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .marquee-bulb.gold-on {
+      background: #fff4c9;
+      box-shadow: 0 0 8px #ffd479, 0 0 16px #ff9c2a;
+      transform: scale(1.15);
+    }
+
+    .marquee-bulb.red-on {
+      background: #ff6b7d;
+      box-shadow: 0 0 8px #ff1f3d, 0 0 16px #ff1f3d;
+      transform: scale(1.15);
+    }
+
+    @keyframes scrollMarquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-scroller {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 22s linear infinite;
+    }
+
+    .marquee-scroller.is-paused {
+      animation-play-state: paused;
+    }
+
+    /* Interactive Staircase Steps */
+    .step-tread {
+      background: linear-gradient(90deg, #b8c2ce 0%, #ffffff 48%, #7d8794 100%);
+      box-shadow: 0 3px 0 #38060d, 0 4px 10px rgba(0, 0, 0, 0.7);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .stair-bay:hover .step-tread {
+      filter: brightness(1.12);
+    }
+
+    .path-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .path-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 31, 61, 0.25);
+    }
+
+    .path-card.is-selected {
+      border-color: #ffd479 !important;
+      box-shadow: 0 0 0 1px rgba(255, 212, 121, 0.5), 0 14px 32px rgba(255, 31, 61, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rose-600 selection:text-white">
+  <!-- Top Chrome & Neon Header -->
+  <header class="sticky top-0 z-30 bg-neutral-950/95 backdrop-blur-md border-b border-rose-500/30">
+    <div class="chrome-trim h-1.5 w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="selectPath('entrance')" class="flex items-center gap-3 text-left cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl chrome-frame flex items-center justify-center shrink-0">
+          <!-- Art Deco Fan / Star Emblem -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z" fill="#ff1f3d" stroke="#ffd479" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-deco text-sm sm:text-base font-bold tracking-wider neon-gold">
+            GRAND DECO LOBBY
+          </div>
+          <div class="text-[11px] uppercase tracking-[0.22em] text-rose-200/80">
+            Entrance • Left • Right • Up the Steps
+          </div>
+        </div>
+      </button>
+
+      <!-- Three Primary Direction Triggers + Reset -->
+      <nav aria-label="Primary Lobby Directions" class="flex flex-wrap items-center gap-2">
+        <button id="nav-left" onclick="selectPath('left')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 text-rose-100 border border-rose-500/40 hover:border-amber-300 cursor-pointer transition">
+          ← Go Left
+        </button>
+        <button id="nav-right" onclick="selectPath('right')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 text-rose-100 border border-rose-500/40 hover:border-amber-300 cursor-pointer transition">
+          Go Right →
+        </button>
+        <button id="nav-up" onclick="selectPath('up')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-rose-700 via-red-600 to-rose-800 text-white border border-amber-200/60 hover:brightness-110 cursor-pointer transition">
+          ↑ Up the Steps
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Architectural Lobby -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== UPPER BALCONY: STAR TREK (UP THE STEPS) ==================== -->
+    <section id="upper-level" class="rounded-3xl chrome-frame velvet-surface p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rose-400/25">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] bg-amber-400/15 text-amber-200 border border-amber-300/40">
+            Upper Level • Up the Steps
+          </span>
+          <span class="font-deco text-base sm:text-xl font-bold neon-gold">STAR TREK</span>
+        </div>
+        <button onclick="selectPath('up')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-300/45 cursor-pointer transition">
+          Step Up to Balcony →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-2xl bg-black/45 border border-white/15 p-4">
+          <div class="text-[11px] uppercase tracking-widest text-amber-300 mb-1">Upper Mezzanine</div>
+          <p class="text-slate-200/90 leading-relaxed">
+            High above the lobby split, the upper gallery looks down over the central glass marquee and double stairs.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-black/45 border border-white/15 p-4">
+          <div class="text-[11px] uppercase tracking-widest text-amber-300 mb-1">Bridge &amp; Command</div>
+          <p class="text-slate-200/90 leading-relaxed">
+            Dedicated to <strong class="text-white">Star Trek</strong>—starship routes, command logs, and upper-deck quote rounds.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-black/45 border border-white/15 p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] uppercase tracking-widest text-amber-300 mb-1">Access</div>
+            <p class="text-slate-200/90">Climb either the left or right grand staircase from the lobby floor.</p>
+          </div>
+          <button onclick="selectPath('up')" class="mt-3 self-start text-xs font-bold text-amber-200 hover:text-white underline cursor-pointer">
+            Activate Upper Level View
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GRAND DOUBLE STAIRCASE + CENTER GLASS MARQUEE CAGE ==================== -->
+    <section aria-label="Grand Double Staircase and Central Glass Marquee Cage" class="rounded-3xl chrome-frame glossy-lobby-floor p-4 sm:p-6">
+      <!-- Top Split Bar: Left Stair | Glass Marquee Cage at Center Floor Split | Right Stair -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center relative z-10">
+
+        <!-- LEFT GRAND STAIRCASE (Climbs Up to Star Trek / Connects Left Wing) -->
+        <div id="bay-left" class="lg:col-span-3 stair-bay path-card rounded-2xl velvet-surface border border-white/20 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-200 mb-2">
+              <span>← Left</span>
+              <span class="text-[11px] text-rose-300">Stairs &amp; Wing</span>
+            </div>
+            <div class="space-y-1.5 my-3">
+              <div class="step-tread h-2.5 w-full rounded-sm"></div>
+              <div class="step-tread h-2.5 w-11/12 ml-auto rounded-sm"></div>
+              <div class="step-tread h-2.5 w-10/12 ml-auto rounded-sm"></div>
+              <div class="step-tread h-2.5 w-9/12 ml-auto rounded-sm"></div>
+              <div class="step-tread h-2.5 w-8/12 ml-auto rounded-sm"></div>
+            </div>
+            <p class="text-xs text-slate-200/90 leading-relaxed">
+              West chrome staircase &amp; left lobby promenade.
+            </p>
+          </div>
+          <button onclick="selectPath('left')" class="mt-3 w-full py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-rose-600/50 text-white border border-white/25 cursor-pointer transition">
+            Go Left
+          </button>
+        </div>
+
+        <!-- CENTER FRONT/SPLIT: GLASS MARQUEE CAGE RIGHT WHERE THE FLOOR SPLITS AT TOP OF STAIRS -->
+        <div class="lg:col-span-6 relative z-20">
+          <div class="text-center mb-2">
+            <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.22em] bg-black/75 text-amber-200 border border-amber-300/40">
+              Center Split • Glass Marquee Cage • Top of Grand Stairs
+            </span>
+          </div>
+
+          <!-- Glass Cage Housing with Chrome Framing & Chaser Bulbs -->
+          <div class="glass-marquee-cage rounded-2xl border-2 border-white/60 overflow-hidden">
+            <!-- Top Corner Glass Rivets / Chrome Brackets -->
+            <div class="chrome-trim h-1.5 w-full"></div>
+
+            <!-- Top Bulb Strip -->
+            <div id="top-bulbs" class="bulb-strip bg-black/55 border-b border-amber-200/20"></div>
+
+            <!-- Scrolling Marquee Display Inside Glass Cage -->
+            <div class="relative bg-gradient-to-r from-[#240308] via-[#4d0611] to-[#240308] py-4 px-2 border-y border-white/25 overflow-hidden">
+              <div id="marquee-scroller" class="marquee-scroller items-center gap-7 whitespace-nowrap font-deco text-base sm:text-xl font-black tracking-wider">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+
+            <!-- Bottom Bulb Strip -->
+            <div id="bottom-bulbs" class="bulb-strip bg-black/55 border-t border-amber-200/20"></div>
+
+            <div class="chrome-trim h-1.5 w-full"></div>
+          </div>
+
+          <!-- Compact Glass Cage Controls -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+            <button onclick="toggleMarquee()" id="toggle-marquee-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-amber-200 border border-amber-300/35 cursor-pointer transition">
+              Pause Marquee
+            </button>
+            <button onclick="cycleMarqueeMessage()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-950 hover:bg-rose-900 text-rose-100 border border-rose-400/40 cursor-pointer transition">
+              Next Marquee Line
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT GRAND STAIRCASE (Climbs Up to Star Trek / Connects Right Wing) -->
+        <div id="bay-right" class="lg:col-span-3 stair-bay path-card rounded-2xl velvet-surface border border-white/20 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-200 mb-2">
+              <span class="text-[11px] text-rose-300">Stairs &amp; Wing</span>
+              <span>Right →</span>
+            </div>
+            <div class="space-y-1.5 my-3">
+              <div class="step-tread h-2.5 w-full rounded-sm"></div>
+              <div class="step-tread h-2.5 w-11/12 mr-auto rounded-sm"></div>
+              <div class="step-tread h-2.5 w-10/12 mr-auto rounded-sm"></div>
+              <div class="step-tread h-2.5 w-9/12 mr-auto rounded-sm"></div>
+              <div class="step-tread h-2.5 w-8/12 mr-auto rounded-sm"></div>
+            </div>
+            <p class="text-xs text-slate-200/90 leading-relaxed">
+              East chrome staircase &amp; right lobby promenade.
+            </p>
+          </div>
+          <button onclick="selectPath('right')" class="mt-3 w-full py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-rose-600/50 text-white border border-white/25 cursor-pointer transition">
+            Go Right
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== ACTIVE DIRECTION STAGE (LEFT / RIGHT / UP THE STEPS) ==================== -->
+      <div id="direction-stage" class="mt-6 relative z-10 rounded-2xl bg-black/75 border border-amber-300/45 p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
+          <div>
+            <span id="stage-badge" class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300">
+              Lobby Entrance • Ready to Choose Direction
+            </span>
+            <h2 id="stage-title" class="font-deco text-xl sm:text-2xl font-bold text-white mt-0.5">
+              Choose Your Path: Left, Right, or Up the Steps
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="selectPath('left')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-white border border-white/20 cursor-pointer">
+              Left
+            </button>
+            <button onclick="selectPath('right')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-white border border-white/20 cursor-pointer">
+              Right
+            </button>
+            <button onclick="selectPath('up')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-700 hover:bg-rose-600 text-white border border-amber-200/40 cursor-pointer">
+              Up Steps
+            </button>
+          </div>
+        </div>
+
+        <p id="stage-description" class="text-sm text-slate-200 leading-relaxed mb-4">
+          Stand before the glass marquee cage at the center split. Step <strong class="text-amber-200">LEFT</strong>, step <strong class="text-amber-200">RIGHT</strong>, or climb <strong class="text-rose-300">UP THE STEPS</strong> to the Star Trek upper deck while Logan's Run anchors the main floor below.
+        </p>
+
+        <div id="stage-actions" class="flex flex-wrap items-center gap-2.5">
+          <!-- Populated dynamically when user picks Left, Right, or Up -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOWER LEVEL / MAIN FLOOR: LOGAN'S RUN ==================== -->
+    <section id="lower-level" class="rounded-3xl chrome-frame glossy-lobby-floor p-4 sm:p-6">
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rose-500/30">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] bg-rose-600/25 text-rose-200 border border-rose-400/45">
+              Lower Level • Main Floor
+            </span>
+            <span class="font-deco text-base sm:text-xl font-black neon-red">LOGAN'S RUN</span>
+          </div>
+          <span class="text-xs text-rose-200/80">23rd Century • Main Lobby Floor</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-2xl velvet-surface border border-rose-400/25 p-4">
+            <div class="text-[11px] uppercase tracking-widest text-rose-300 mb-1">Main Floor Feature</div>
+            <p class="text-slate-200/90 leading-relaxed">
+              Anchored right on the lower grand lobby floor beneath the central glass marquee and twin staircases.
+            </p>
+          </div>
+          <div class="rounded-2xl velvet-surface border border-rose-400/25 p-4">
+            <div class="text-[11px] uppercase tracking-widest text-rose-300 mb-1">Sanctuary &amp; Run</div>
+            <p class="text-slate-200/90 leading-relaxed">
+              Home to <strong class="text-white">Logan's Run</strong>—the 23rd-century domed city, Sanctuary pursuit, and Quote Challenge screens.
+            </p>
+          </div>
+          <div class="rounded-2xl velvet-surface border border-rose-400/25 p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-rose-300 mb-1">Floor Navigation</div>
+              <p class="text-slate-200/90">Head left or right along the main floor wings, or climb up the steps for Star Trek.</p>
+            </div>
+            <button onclick="selectPath('entrance')" class="mt-3 self-start text-xs font-bold text-rose-200 hover:text-white underline cursor-pointer">
+              Return to Center Marquee
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Chrome Footer -->
+  <footer class="border-t border-rose-500/25 bg-black/95 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+      <span class="font-deco text-amber-200 font-bold">ART DECO GRAND CINEMA</span>
+      <span>Star Trek (Upper) • Logan's Run (Lower) • Glass Marquee Split</span>
+    </div>
+    <div class="chrome-trim h-1 w-full"></div>
+  </footer>
+
+  <script>
+    const MARQUEE_LINES = [
+      "QUOTE CHALLENGE",
+      "STAR TREK UPPER LEVEL",
+      "LOGAN'S RUN LOWER FLOOR",
+      "LEFT • RIGHT • UP THE STEPS"
+    ];
+
+    const PATH_DATA = {
+      entrance: {
+        badge: "Center Split • Glass Marquee Cage",
+        title: "Choose Your Direction: Left, Right, or Up the Steps",
+        description:
+          "You stand at the central glass marquee cage where the grand floor splits at the top of the stairs. Go LEFT, go RIGHT, or climb UP THE STEPS to Star Trek above Logan's Run on the main floor.",
+        highlightBay: null,
+        scrollTarget: null,
+        actions: [
+          { label: "← Go Left", path: "left", primary: false },
+          { label: "Go Right →", path: "right", primary: false },
+          { label: "↑ Up the Steps (Star Trek)", path: "up", primary: true }
+        ]
+      },
+      left: {
+        badge: "Direction: Left Wing & Left Staircase",
+        title: "Stepping Left Along the Chrome Promenade",
+        description:
+          "You move to the LEFT side of the grand lobby—along the left staircase ascent toward Star Trek up top and the left flank of Logan's Run on the lower main floor.",
+        highlightBay: "bay-left",
+        scrollTarget: "bay-left",
+        actions: [
+          { label: "↑ Climb Left Steps to Star Trek", path: "up", primary: true },
+          { label: "Stay on Lower Floor (Logan's Run)", path: "entrance", primary: false },
+          { label: "Cross to Right Wing →", path: "right", primary: false }
+        ]
+      },
+      right: {
+        badge: "Direction: Right Wing & Right Staircase",
+        title: "Stepping Right Along the Velvet & Chrome Gallery",
+        description:
+          "You move to the RIGHT side of the grand lobby—facing the right staircase climbing toward Star Trek above and the right side of Logan's Run on the main floor below.",
+        highlightBay: "bay-right",
+        scrollTarget: "bay-right",
+        actions: [
+          { label: "↑ Climb Right Steps to Star Trek", path: "up", primary: true },
+          { label: "Stay on Lower Floor (Logan's Run)", path: "entrance", primary: false },
+          { label: "← Cross to Left Wing", path: "left", primary: false }
+        ]
+      },
+      up: {
+        badge: "Direction: Up the Grand Double Staircase",
+        title: "Up the Steps — Upper Level: Star Trek",
+        description:
+          "You ascend the grand double staircase past the central glass marquee cage to the UPPER LEVEL dedicated to STAR TREK, overlooking LOGAN'S RUN on the lower main floor.",
+        highlightBay: null,
+        scrollTarget: "upper-level",
+        actions: [
+          { label: "↓ Descend Left to Main Floor", path: "left", primary: false },
+          { label: "↓ Descend Right to Main Floor", path: "right", primary: false },
+          { label: "Back to Center Marquee Split", path: "entrance", primary: true }
+        ]
+      }
+    };
+
+    let marqueeLineOffset = 0;
+    let marqueePaused = false;
+    let bulbTick = 0;
+
+    function buildBulbs() {
+      const top = document.getElementById("top-bulbs");
+      const bottom = document.getElementById("bottom-bulbs");
+      const count = window.innerWidth < 640 ? 14 : 24;
+
+      top.innerHTML = "";
+      bottom.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const bTop = document.createElement("span");
+        bTop.className = "marquee-bulb";
+        top.appendChild(bTop);
+
+        const bBot = document.createElement("span");
+        bBot.className = "marquee-bulb";
+        bottom.appendChild(bBot);
+      }
+    }
+
+    function animateBulbs() {
+      const topBulbs = document.querySelectorAll("#top-bulbs .marquee-bulb");
+      const bottomBulbs = document.querySelectorAll("#bottom-bulbs .marquee-bulb");
+
+      topBulbs.forEach((bulb, idx) => {
+        bulb.classList.remove("gold-on", "red-on");
+        const mode = (idx + bulbTick) % 4;
+        if (mode === 0) bulb.classList.add("gold-on");
+        else if (mode === 2) bulb.classList.add("red-on");
+      });
+
+      bottomBulbs.forEach((bulb, idx) => {
+        bulb.classList.remove("gold-on", "red-on");
+        const mode = (idx - bulbTick + 200) % 4;
+        if (mode === 1) bulb.classList.add("gold-on");
+        else if (mode === 3) bulb.classList.add("red-on");
+      });
+
+      bulbTick = (bulbTick + 1) % 4;
+    }
+
+    function renderMarquee() {
+      const scroller = document.getElementById("marquee-scroller");
+      const rotated = MARQUEE_LINES.map((_, i) => MARQUEE_LINES[(i + marqueeLineOffset) % MARQUEE_LINES.length]);
+      const doubled = [...rotated, ...rotated];
+
+      scroller.innerHTML = doubled
+        .map((text, index) => {
+          const styleClass = index % 2 === 0 ? "neon-gold" : "neon-red";
+          return `
+            <span class="inline-flex items-center gap-6">
+              <span class="${styleClass}">${text}</span>
+              <span class="text-white/75 text-sm sm:text-base">◆</span>
+            </span>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleMarquee() {
+      marqueePaused = !marqueePaused;
+      const scroller = document.getElementById("marquee-scroller");
+      const btn = document.getElementById("toggle-marquee-btn");
+      scroller.classList.toggle("is-paused", marqueePaused);
+      btn.textContent = marqueePaused ? "Play Marquee" : "Pause Marquee";
+    }
+
+    function cycleMarqueeMessage() {
+      marqueeLineOffset = (marqueeLineOffset + 1) % MARQUEE_LINES.length;
+      renderMarquee();
+    }
+
+    function selectPath(pathKey) {
+      const config = PATH_DATA[pathKey] || PATH_DATA.entrance;
+
+      document.getElementById("stage-badge").textContent = config.badge;
+      document.getElementById("stage-title").textContent = config.title;
+      document.getElementById("stage-description").innerHTML = config.description;
+
+      // Highlight selected staircase bay if applicable
+      ["bay-left", "bay-right"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle("is-selected", config.highlightBay === id);
+        }
+      });
+
+      // Highlight top nav direction button
+      ["left", "right", "up"].forEach((dir) => {
+        const navBtn = document.getElementById(`nav-${dir}`);
+        if (navBtn) {
+          navBtn.classList.toggle("ring-2", pathKey === dir);
+          navBtn.classList.toggle("ring-amber-300", pathKey === dir);
+        }
+      });
+
+      // Render direction action buttons
+      const actionsContainer = document.getElementById("stage-actions");
+      actionsContainer.innerHTML = config.actions
+        .map((act) => {
+          const btnClass = act.primary
+            ? "bg-gradient-to-r from-rose-700 via-red-600 to-rose-800 text-white border-amber-200/60"
+            : "bg-zinc-900 hover:bg-zinc-800 text-rose-100 border-white/25";
+          return `
+            <button onclick="selectPath('${act.path}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer transition ${btnClass}">
+              ${act.label}
+            </button>
+          `;
+        })
+        .join("");
+
+      if (config.scrollTarget) {
+        const targetEl = document.getElementById(config.scrollTarget);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    // Initialize Lobby
+    buildBulbs();
+    renderMarquee();
+    selectPath("entrance");
+    setInterval(animateBulbs, 260);
+    window.addEventListener("resize", buildBulbs);
+  </script>
+</body>
+</html>
