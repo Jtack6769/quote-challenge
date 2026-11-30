@@ -16,11 +16,37 @@
 #
 # 4. Change the values for the REGION_ID, REGISTRY, NAMESPACE, IMAGE, ACK_CLUSTER_ID, and ACK_DEPLOYMENT_NAME.
 #
+
+name: Node.js CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20.x'
+
+      - run: npm ci
+      - run: npm run build --if-present
+      - run: npm test
+To test multiple Node.js versions, use a matrix:
+
+strategy:
+  matrix:
+    node-version: ['18.x', '20.x']
+
 steps:
   - uses: actions/checkout@v6
   - uses: actions/setup-node@v7
     with:
-      node-version: ${{ matrix.node-version }}
+     //// node-version: ${{ matrix.node-version }}///
 You can specify an exact version, such as '20.11.1', or use a wildcard such as '20.x'. The action configures Node.js and adds it to PATH for the rest of the job. For self-hosted runners, Node.js must already be installed and available in PATH.
 
 For dependency installation, use npm ci when your repository contains a package-lock.json or npm-shrinkwrap.json file. See the setup-node action and Building and testing Node.js.
