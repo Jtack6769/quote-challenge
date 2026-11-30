@@ -1,3 +1,4 @@
+https://render.com/schema/render.yaml.json
 import "dotenv/config";
 import { task, type TaskContext } from "@renderinc/sdk/workflows";
 import OpenAI from "openai";
