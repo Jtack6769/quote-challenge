@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Challenger 8.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Retro Monospace & Arcade Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* Custom retro effects & animations strictly aligned with black (#000000) & yellow (#FFFF00) aesthetic */
+    body {
+      background-color: #000000;
+      color: #FFFF00;
+      font-family: 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    .font-arcade {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    /* Smooth continuous scrolling marquee animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle CRT scanline overlay for authentic retro vibe */
+    .crt-scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.45) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Classic phosphor yellow glow */
+    .yellow-glow {
+      text-shadow: 0 0 8px rgba(255, 255, 0, 0.65);
+    }
+
+    .box-yellow-glow {
+      box-shadow: 0 0 15px rgba(255, 255, 0, 0.2), inset 0 0 10px rgba(255, 255, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-black text-[#FFFF00] min-h-screen flex flex-col justify-between selection:bg-[#FFFF00] selection:text-black">
+
+  <!-- 1. TOP SCROLLING BANNER -->
+  <header class="w-full border-b-2 border-[#FFFF00] bg-black py-3 overflow-hidden marquee-wrapper relative z-10">
+    <div class="marquee-track">
+      <!-- Duplicated spans for seamless infinite loop -->
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="w-full max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-8 flex-grow">
+
+    <!-- 2. PROMINENT LIVE CLOCK (ANALOG + DIGITAL) -->
+    <section aria-label="System Clock" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-5 bg-black box-yellow-glow flex flex-col items-center">
+      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-4 text-xs sm:text-sm tracking-widest uppercase">
+        <span>[ CHRONOMETER // V8.0 ]</span>
+        <span id="clock-status" class="animate-pulse">● SYNCED</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 w-full">
+        <!-- Analog Vector Clock -->
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <!-- Outer Bezel -->
+            <circle cx="60" cy="60" r="56" fill="#000000" stroke="#FFFF00" stroke-width="3" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#FFFF00" stroke-width="1" stroke-dasharray="2 4" />
+            <!-- Hour Markers -->
+            <g stroke="#FFFF00" stroke-width="2.5">
+              <line x1="60" y1="8" x2="60" y2="16" />
+              <line x1="60" y1="104" x2="60" y2="112" />
+              <line x1="8" y1="60" x2="16" y2="60" />
+              <line x1="104" y1="60" x2="112" y2="60" />
+            </g>
+            <!-- Clock Hands -->
+            <line id="hour-hand" x1="60" y1="60" x2="60" y2="30" stroke="#FFFF00" stroke-width="4" stroke-linecap="round" />
+            <line id="minute-hand" x1="60" y1="60" x2="60" y2="18" stroke="#FFFF00" stroke-width="2.5" stroke-linecap="round" />
+            <line id="second-hand" x1="60" y1="65" x2="60" y2="14" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
+            <!-- Center Pin -->
+            <circle cx="60" cy="60" r="4" fill="#FFFF00" />
+          </svg>
+        </div>
+
+        <!-- Digital Readout -->
+        <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+          <div id="digital-time" class="font-arcade text-2xl sm:text-3xl md:text-4xl tracking-wider yellow-glow">
+            00:00:00
+          </div>
+          <div id="digital-ampm" class="text-sm sm:text-base tracking-widest mt-1 text-[#FFD700]">
+            -- --
+          </div>
+          <div id="digital-date" class="text-xs sm:text-sm tracking-widest mt-2 border border-[#FFFF00]/60 rounded px-2.5 py-1">
+            LOADING DATE...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PICTURE DIRECTLY UNDERNEATH THE CLOCK -->
+    <!-- Save your Olmos Sanctuary image as "olmos.png" in the same folder as index.html -->
+    <section aria-label="Olmos Sanctuary Featured Artwork" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-4 bg-black box-yellow-glow flex flex-col items-center">
+      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-3 text-xs sm:text-sm tracking-widest uppercase font-bold">
+        <span>[ PICTURE // OLMOS SANCTUARY ]</span>
+        <span>IMG_SLOT_01</span>
+      </div>
+
+      <!-- Featured Olmos Sanctuary Image Frame -->
+      <div id="picture-slot" class="w-full max-w-sm rounded-lg overflow-hidden border-2 border-[#FFFF00] relative bg-black flex justify-center items-center">
+        <img
+          src="olmos.png"
+          alt="Olmos Sanctuary Artwork"
+          onerror="this.onerror=null; this.src='https://placehold.co/600x600/000000/FFFF00?text=OLMOS+SANCTUARY';"
+          class="w-full h-auto block object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- 4. PEOPLE AREA WITH ESCAPE ROOM RUN GIF -->
+    <!-- Save your Escape Room Run GIF as "escape_room.gif" in the same folder as index.html -->
+    <section aria-label="People Area" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-5 bg-black box-yellow-glow">
+      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-4 text-xs sm:text-sm tracking-widest uppercase">
+        <span class="font-bold">[ PEOPLE AREA // ESCAPE ROOM RUN ]</span>
+        <span id="channel-label" class="border border-[#FFFF00] rounded px-2 py-0.5 text-xs">CAM-01: SAFETY VILLAGE</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <!-- Little GIF Video Frame -->
+        <div id="video-slot" class="w-full sm:w-56 flex-shrink-0 flex flex-col items-center">
+          <div class="w-full aspect-square border-2 border-[#FFFF00] rounded-lg overflow-hidden relative bg-black flex items-center justify-center">
+            <img
+              id="people-gif"
+              src="escape_room.gif"
+              alt="Escape Room Run - Safety Village"
+              onerror="this.onerror=null; this.src='https://placehold.co/400x400/000000/FFFF00?text=ESCAPE+ROOM+RUN';"
+              class="w-full h-full object-cover block"
+            />
+            <!-- CRT Scanlines & REC Badge Overlay -->
+            <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+            <div class="absolute top-1.5 left-2 flex items-center gap-1.5 bg-black/80 px-1.5 py-0.5 rounded border border-[#FFFF00]/60 pointer-events-none">
+              <span id="rec-dot" class="w-2 h-2 rounded-full bg-[#FFFF00] animate-ping"></span>
+              <span class="text-[10px] tracking-widest font-bold">LOOP</span>
+            </div>
+          </div>
+
+          <!-- Restart Loop Button -->
+          <div class="flex items-center justify-between w-full mt-2 gap-2">
+            <button id="restart-gif-btn" type="button" class="w-full border border-[#FFFF00] rounded px-2 py-1 text-xs uppercase tracking-wider hover:bg-[#FFFF00] hover:text-black transition-colors cursor-pointer font-bold">
+              RESTART LOOP
+            </button>
+          </div>
+        </div>
+
+        <!-- People Roster / Community Status -->
+        <div class="flex-1 w-full flex flex-col justify-between gap-3">
+          <p class="text-sm sm:text-base leading-relaxed">
+            Welcome to the <span class="underline font-bold">People Area</span>. Live feed from the Safety Village escape room run in Sector 8.0: <span class="italic">"When you question, it slows you down."</span>
+          </p>
+
+          <ul class="space-y-1.5 text-xs sm:text-sm border-t border-[#FFFF00]/40 pt-2.5">
+            <li class="flex justify-between items-center">
+              <span>► RUNNER_01: ESCAPE_LEAD</span>
+              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">ACTIVE</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>► RUNNER_02: VANGUARD_80</span>
+              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">ACTIVE</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>► SECTOR: SAFETY_VILLAGE</span>
+              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">IN RUN</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MAIN HUB RETURN LINK (CAPITAL Q WITH UNDERSCORE) -->
+    <nav aria-label="Main Hub Navigation" class="w-full max-w-xl flex flex-col items-center">
+      <a
+        href="https://jtack6769.github.io/Quote_challenge/"
+        class="w-full border-2 border-[#FFFF00] rounded-xl py-4 px-6 bg-black text-[#FFFF00] hover:bg-[#FFFF00] hover:text-black transition-all duration-200 box-yellow-glow flex flex-col sm:flex-row items-center justify-between gap-2 group cursor-pointer"
+      >
+        <span class="font-arcade text-xs sm:text-sm md:text-base tracking-wider uppercase yellow-glow group-hover:text-black">
+          ◄ ENTER / RETURN TO MAIN QUOTE CHALLENGE HUB
+        </span>
+        <span class="text-xs sm:text-sm tracking-widest border border-[#FFFF00] group-hover:border-black rounded px-2.5 py-1 font-bold">
+          [ LAUNCH ]
+        </span>
+      </a>
+      <span class="text-xs tracking-widest mt-2 text-[#FFFF00]/80">
+        LINK: jtack6769.github.io/Quote_challenge/
+      </span>
+    </nav>
+
+  </main>
+
+  <!-- RETRO FOOTER -->
+  <footer class="w-full border-t border-[#FFFF00]/60 py-3 px-4 text-center text-xs tracking-widest uppercase">
+    QUOTE CHALLENGER 8.0 // ALL RIGHTS RESERVED // TERMINAL READY
+  </footer>
+
+  <!-- JAVASCRIPT FOR LIVE CLOCK & GIF RESTART CONTROL -->
+  <script>
+    (function () {
+      // ==========================================
+      // 1. LIVE CLOCK LOGIC (ANALOG + DIGITAL)
+      // ==========================================
+      const digitalTimeEl = document.getElementById('digital-time');
+      const digitalAmPmEl = document.getElementById('digital-ampm');
+      const digitalDateEl = document.getElementById('digital-date');
+      const hourHandEl = document.getElementById('hour-hand');
+      const minuteHandEl = document.getElementById('minute-hand');
+      const secondHandEl = document.getElementById('second-hand');
+
+      function updateClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+
+        // Analog angles
+        const secDeg = seconds * 6;
+        const minDeg = minutes * 6 + seconds * 0.1;
+        const hourDeg = ((hours % 12) * 30) + (minutes * 0.5);
+
+        if (secondHandEl) secondHandEl.setAttribute('transform', `rotate(${secDeg} 60 60)`);
+        if (minuteHandEl) minuteHandEl.setAttribute('transform', `rotate(${minDeg} 60 60)`);
+        if (hourHandEl) hourHandEl.setAttribute('transform', `rotate(${hourDeg} 60 60)`);
+
+        // Digital formatting (12-hour with AM/PM)
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        const displayHours = hours % 12 || 12;
+        const pad = (n) => String(n).padStart(2, '0');
+
+        if (digitalTimeEl) {
+          digitalTimeEl.textContent = `${pad(displayHours)}:${pad(minutes)}:${pad(seconds)}`;
+        }
+        if (digitalAmPmEl) {
+          digitalAmPmEl.textContent = `${ampm} // LOCAL SYSTEM TIME`;
+        }
+        if (digitalDateEl) {
+          const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+          digitalDateEl.textContent = now.toLocaleDateString('en-US', options).toUpperCase();
+        }
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // ==========================================
+      // 2. PEOPLE AREA GIF LOOP RESTART CONTROL
+      // ==========================================
+      const restartGifBtn = document.getElementById('restart-gif-btn');
+      const peopleGifEl = document.getElementById('people-gif');
+
+      if (restartGifBtn && peopleGifEl) {
+        restartGifBtn.addEventListener('click', () => {
+          const baseSrc = peopleGifEl.getAttribute('src').split('?')[0];
+          peopleGifEl.setAttribute('src', `${baseSrc}?t=${Date.now()}`);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
