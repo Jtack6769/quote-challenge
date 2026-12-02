@@ -1,206 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenge 8.0 — Welcome to Quote</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono for crisp digital clock numerals -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brandYellow: '#FACC15', // Crisp bright yellow
-                        brandGold: '#EAB308',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translate3d(0%, 0, 0)' },
-                            '100%': { transform: 'translate3d(-50%, 0, 0)' },
-                        }
-                    },
-                    animation: {
-                        // Slow, ultra-smooth 12s loop
-                        marquee: 'marquee 28s linear infinite',
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-black text-brandYellow h-screen w-screen overflow-hidden flex flex-col justify-between select-none antialiased relative">
+  <!-- start theme color meta headers -->
+<meta name="theme-color" content="#151515">
+<meta name="msapplication-navbutton-color" content="#151515">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- end theme color meta headers -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>By:Qc Challenger's Hangout</title>
+  <style></i></b>By:Qc Challenger's Hangout
+    /* ==========================================
+       1. INSERT YOUR WALLPAPER GRAPHIC HERE
+       Replace 'wallpaper.jpg' with your image file or URL
+       ========================================== */
+    :root {
+      --wallpaper: url('logans enterance.wbmp');
+      --card-bg: rgba(18, 22, 31, 0.85);
+      --accent: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
 
-    <!-- Upper Right Live Digital Clock -->
-    <header class="w-full flex justify-end items-center p-6 sm:p-10 z-20">
-        <div id="clock-container" class="flex flex-col items-end rounded-xl px-4 py-2 bg-neutral-950/80 border border-yellow-500/20 shadow-[0_0_25px_rgba(250,204,21,0.08)]">
-            <time id="live-clock" class="font-mono text-2xl sm:text-3xl md:text-4xl font-bold tracking-wider text-brandYellow drop-shadow-[0_0_12px_rgba(250,204,21,0.35)]">
-                00:00:00 AM
-            </time>
-            <span id="live-date" class="font-sans text-xs sm:text-sm font-bold uppercase tracking-widest text-yellow-500/75 mt-1">
-                Loading Date...
-            </span>
-        </div>
-    </header>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Prominent Center Seamless Marquee -->
-    <main class="flex-1 flex items-center w-full overflow-hidden relative my-auto">
-        <!-- Subtle top and bottom hairline dividers for architectural framing -->
-        <div class="w-full py-10 sm:py-16 border-y border-yellow-500/15 bg-neutral-950/30 flex items-center overflow-hidden">
-            
-            <!-- Marquee Track: Contains two identical sets of items so translate3d(-50%) loops seamlessly -->
-            <div class="flex w-max animate-marquee will-change-transform items-center">
-                
-                <!-- Track Half 1 -->
-                <div class="flex items-center shrink-0">
-                    <span class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-brandYellow whitespace-nowrap px-8 sm:px-14 drop-shadow-[0_0_24px_rgba(250,204,21,0.25)]">
-                        Challenge 8.0 Welcome to Quote
-                    </span>
-                    <span class="text-3xl sm:text-5xl text-yellow-500/60 px-4 sm:px-8" aria-hidden="true">&bull;</span>
-                    <span class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-brandYellow whitespace-nowrap px-8 sm:px-14 drop-shadow-[0_0_24px_rgba(250,204,21,0.25)]">
-                        Challenge 8.0 Welcome to Quote
-                    </span>
-                    <span class="text-3xl sm:text-5xl text-yellow-500/60 px-4 sm:px-8" aria-hidden="true">&bull;</span>
-                </div>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background-color: #0b0f17;
+      background-image: linear-gradient(rgba(11, 15, 23, 0.72), rgba(11, 15, 23, 0.82)), var(--wallpaper);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
 
-                <!-- Track Half 2 (Exact Duplicate for Seamless Infinite Loop) -->
-                <div class="flex items-center shrink-0" aria-hidden="true">
-                    <span class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-brandYellow whitespace-nowrap px-8 sm:px-14 drop-shadow-[0_0_24px_rgba(250,204,21,0.25)]">
-                        Challenge 8.0 Welcome to Quote
-                    </span>
-                    <span class="text-3xl sm:text-5xl text-yellow-500/60 px-4 sm:px-8">&bull;</span>
-                    <span class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-brandYellow whitespace-nowrap px-8 sm:px-14 drop-shadow-[0_0_24px_rgba(250,204,21,0.25)]">
-                        Challenge 8.0 Welcome to Quote
-                    </span>
-                    <span class="text-3xl sm:text-5xl text-yellow-500/60 px-4 sm:px-8">&bull;</span>
-                </div>
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
 
-            </div>
-        </div>
-    </main>
+    /* ==========================================
+       TOP MP4 BANNER
+       ========================================== */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #161b26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 28px;
+    }
 
-    <!-- Bottom Spacer to keep marquee visually balanced in the vertical center -->
-    <footer class="h-16 sm:h-24 w-full pointer-events-none"></footer>
+    .banner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    <script>
-        /**
-         * Updates the upper-right digital clock and date every second.
-         * Uses local system time formatted cleanly with 12-hour AM/PM notation.
-         */
-        function updateClock() {
-            try {
-                const now = new Date();
-                
-                // Format Time (e.g., 08:41:05 AM)
-                const timeOptions = {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: true
-                };
-                const timeString = now.toLocaleTimeString('en-US', timeOptions);
-                
-                // Format Date (e.g., MON, NOV 30, 2026)
-                const dateOptions = {
-                    weekday: 'short',
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                };
-                const dateString = now.toLocaleDateString('en-US', dateOptions);
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 15, 23, 0.75), transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
 
-                const clockEl = document.getElementById('live-clock');
-                const dateEl = document.getElementById('live-date');
+    .banner-overlay h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+    }
 
-                if (clockEl) clockEl.textContent = timeString;
-                if (dateEl) dateEl.textContent = dateString;
-            } catch (error) {
-                console.error('Error updating digital clock:', error);
-            }
-        }
+    .banner-overlay p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
 
-        // Initialize immediately on load and sync interval
-        window.addEventListener('DOMContentLoaded', () => {
-            updateClock();
-            setInterval(updateClock, 1000);
-        });
-    </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quote Challenge 8.0</title>
+    /* ==========================================
+       SECTIONS (ABOUT, GRAPHICS, LINKS)
+       ========================================== */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
 
-<style>
-body{
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#111827;
-    color:white;
-    font-family:Arial, sans-serif;
-}
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
 
-.card{
-    max-width:800px;
-    width:90%;
-    text-align:center;
-}
+    /* Image Slots Grid */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
 
-.media{
-    margin:20px 0;
-}
+    .image-slot {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
 
-.media img,
-.media video{
-    width:100%;
-    max-height:450px;
-    object-fit:cover;
-    border-radius:12px;
-}
+    .image-slot img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
 
-a.button{
-    display:inline-block;
-    padding:12px 24px;
-    background:#2563eb;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
-}
-</style>
+    .image-slot span {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Links Grid */
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .link-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+      .banner {
+        height: 240px;
+      }
+      .banner-overlay h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
 
-<div class="card">
-    <h1>Welcome to Quote Challenge 8.0</h1>
+    <!-- ==========================================
+         2. INSERT YOUR MP4 BANNER HERE
+         Replace 'banner.mp4' with your video file or URL
+         ========================================== -->
+    <header class="banner">
+      <video autoplay muted loop playsinline>
+        <source src="scrolling_marquee_scrolls..._Qc_Challener_in_red_text.mp4" type="cockroach-king.mp4" />
+      </video>
+      <div class="banner-overlay">
+        <h1>Quote Challenge 8.0</h1>
+        <p>Your short tagline or welcome text goes here.</p>
+      </div>
+    </header>
 
-    <div class="media">
-        <!-- Replace with image or video -->
-        <img src="logans-run+HD.mp4" alt="Welcome">
-        <!-- or -->
-        <!-- <video controls src="intro.mp4"></video> -->
-    </div>
+    <!-- ==========================================
+         3. ABOUT SECTION & IMAGE SLOTS
+         Replace 'image1.jpg', 'image2.jpg', etc. with your graphics
+         ========================================== -->
+    <section class="card">
+      <h2>About</h2>
+      <p>
+        Write a short intro about yourself, your project, or your channel here.
+        You can drop your featured graphics into the image slots below.
+      </p>
 
-    <a class="button" href="https://jtack6769.github.io/Quote_challenge/">
-        Enter Challenge
-    </a>
-</div>
+      <div class="image-grid">
+        <div class="image-slot">
+          <img src="image1.jpg" alt="Graphic 1" />
+          <span>Image Slot 1 Caption</span>
+        </div>
 
+        <div class="image-slot">
+          <img src="image2.jpg" alt="Graphic 2" />
+          <span>Image Slot 2 Caption</span>
+        </div>
+
+        <div class="image-slot">
+          <img src="image3.jpg" alt="Graphic 3" />
+          <span>Image Slot 3 Caption</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. INSERT YOUR LINKS HERE
+         Replace '#' with your actual URLs
+         ========================================== -->
+    <section class="card">
+      <h2>Links</h2>
+      <div class="links-grid">
+        <a class="link-btn" href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+        <a class="link-btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a class="link-btn" href="https://example.com" target="_blank" rel="noopener">Portfolio / Shop</a>
+        <a class="link-btn" href="mailto:you@example.com">Contact Me</a>
+      </div>
+    </section>
+
+  </div>
 </body>
-    <href="https://jtack6769.github.io/Quote_challenge/">
-    
-</html>
+    </html>
