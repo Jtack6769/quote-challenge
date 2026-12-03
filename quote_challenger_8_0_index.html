@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Challenger 8.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Retro Monospace & Arcade Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* Custom retro effects & animations strictly aligned with black (#000000) & yellow (#FFFF00) aesthetic */
+    body {
+      background-color: #000000;
+      color: #FFFF00;
+      font-family: 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    .font-arcade {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    /* Smooth continuous scrolling marquee animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle CRT scanline overlay for authentic retro vibe */
+    .crt-scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.45) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Classic phosphor yellow glow */
+    .yellow-glow {
+      text-shadow: 0 0 8px rgba(255, 255, 0, 0.65);
+    }
+
+    .box-yellow-glow {
+      box-shadow: 0 0 15px rgba(255, 255, 0, 0.2), inset 0 0 10px rgba(255, 255, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-black text-[#FFFF00] min-h-screen flex flex-col justify-between selection:bg-[#FFFF00] selection:text-black">
+
+  <!-- 1. TOP SCROLLING BANNER -->
+  <header class="w-full border-b-2 border-[#FFFF00] bg-black py-3 overflow-hidden marquee-wrapper relative z-10">
+    <div class="marquee-track">
+      <!-- Duplicated spans for seamless infinite loop -->
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
+        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ PREPARE YOUR WISDOM ★
+      </span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="w-full max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-8 flex-grow">
+
+    <!-- 2. PROMINENT LIVE CLOCK (ANALOG + DIGITAL) -->
+    <section aria-label="System Clock" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-5 bg-black box-yellow-glow flex flex-col items-center">
+      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-4 text-xs sm:text-sm tracking-widest uppercase">
+        <span>[ CHRONOMETER // V8.0 ]</span>
+        <span id="clock-status" class="animate-pulse">● SYNCED</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 w-full">
+        <!-- Analog Vector Clock -->
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <!-- Outer Bezel -->
+            <circle cx="60" cy="60" r="56" fill="#000000" stroke="#FFFF00" stroke-width="3" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#FFFF00" stroke-width="1" stroke-dasharray="2 4" />
+            <!-- Hour Markers -->
+            <g stroke="#FFFF00" stroke-width="2.5">
+              <line x1="60" y1="8" x2="60" y2="16" />
+              <line x1="60" y1="104" x2="60" y2="112" />
+              <line x1="8" y1="60" x2="16" y2="60" />
+              <line x1="104" y1="60" x2="112" y2="60" />
+            </g>
+            <!-- Clock Hands -->
+            <line id="hour-hand" x1="60" y1="60" x2="60" y2="30" stroke="#FFFF00" stroke-width="4" stroke-linecap="round" />
+            <line id="minute-hand" x1="60" y1="60" x2="60" y2="18" stroke="#FFFF00" stroke-width="2.5" stroke-linecap="round" />
+            <line id="second-hand" x1="60" y1="65" x2="60" y2="14" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
+            <!-- Center Pin -->
+            <circle cx="60" cy="60" r="4" fill="#FFFF00" />
+          </svg>
+        </div>
+
+        <!-- Digital Readout -->
+        <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+          <div id="digital-time" class="font-arcade text-2xl sm:text-3xl md:text-4xl tracking-wider yellow-glow">
+            00:00:00
+          </div>
+          <div id="digital-ampm" class="text-sm sm:text-base tracking-widest mt-1 text-[#FFD700]">
+            -- --
+          </div>
+          <div id="digital-date" class="text-xs sm:text-sm tracking-widest mt-2 border border-[#FFFF00]/60 rounded px-2.5 py-1">
+            LOADING DATE...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PICTURE DIRECTLY UNDERNEATH THE CLOCK -->
+    <section aria-label="Featured Retro Artwork" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-4 bg-black box-yellow-glow flex flex-col items-center">
+      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-3 text-xs sm:text-sm tracking-widest uppercase">
+        <span>[ FIG 1.0 // QUOTE MONOLITH ]</span>
+        <span>RES: VECTOR-HD</span>
+      </div>
+
+      <!-- Custom Retro Sci-Fi / Quote Challenger SVG Illustration -->
+      <div class="w-full rounded-lg overflow-hidden border border-[#FFFF00] relative bg-black">
+        <svg viewBox="0 0 600 320" class="w-full h-auto block" role="img" aria-label="Retro Sci-Fi Grid Horizon with Quote Challenger 8.0 Emblem">
+          <defs>
+            <pattern id="retroGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#FFFF00" stroke-width="0.6" stroke-opacity="0.35"/>
+            </pattern>
+            <linearGradient id="sunFade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFF00" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Pure Black Backdrop -->
+          <rect width="600" height="320" fill="#000000"/>
+
+          <!-- Starfield -->
+          <g fill="#FFFF00">
+            <circle cx="55" cy="35" r="1.5"/>
+            <circle cx="130" cy="70" r="2"/>
+            <circle cx="210" cy="25" r="1.2"/>
+            <circle cx="420" cy="40" r="2"/>
+            <circle cx="510" cy="65" r="1.5"/>
+            <circle cx="560" cy="28" r="1.8"/>
+            <circle cx="85" cy="115" r="1.2"/>
+            <circle cx="485" cy="110" r="1.4"/>
+          </g>
+
+          <!-- Retro Striped Sun -->
+          <circle cx="300" cy="155" r="78" fill="url(#sunFade)"/>
+          <!-- Horizontal Sun Cutouts -->
+          <rect x="210" y="135" width="180" height="4" fill="#000000"/>
+          <rect x="210" y="148" width="180" height="6" fill="#000000"/>
+          <rect x="210" y="163" width="180" height="8" fill="#000000"/>
+          <rect x="210" y="180" width="180" height="10" fill="#000000"/>
+
+          <!-- Horizon Line -->
+          <line x1="0" y1="190" x2="600" y2="190" stroke="#FFFF00" stroke-width="2.5"/>
+
+          <!-- Perspective Grid Floor -->
+          <rect x="0" y="190" width="600" height="130" fill="url(#retroGrid)"/>
+          <g stroke="#FFFF00" stroke-width="1.2" stroke-opacity="0.7">
+            <line x1="300" y1="190" x2="0" y2="320"/>
+            <line x1="300" y1="190" x2="120" y2="320"/>
+            <line x1="300" y1="190" x2="240" y2="320"/>
+            <line x1="300" y1="190" x2="360" y2="320"/>
+            <line x1="300" y1="190" x2="480" y2="320"/>
+            <line x1="300" y1="190" x2="600" y2="320"/>
+          </g>
+
+          <!-- Central Quote Trophy / Speech Terminal Box -->
+          <rect x="145" y="75" width="310" height="92" rx="10" fill="#000000" stroke="#FFFF00" stroke-width="3"/>
+          <rect x="152" y="82" width="296" height="78" rx="6" fill="none" stroke="#FFFF00" stroke-width="1" stroke-dasharray="4 3"/>
+
+          <!-- Quote Marks & Emblem Text -->
+          <text x="170" y="122" fill="#FFFF00" font-family="monospace" font-size="38" font-weight="bold">“</text>
+          <text x="300" y="114" fill="#FFFF00" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle" letter-spacing="2">QUOTE CHALLENGER</text>
+          <text x="300" y="142" fill="#FFD700" font-family="monospace" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="4">EDITION 8.0</text>
+          <text x="415" y="150" fill="#FFFF00" font-family="monospace" font-size="38" font-weight="bold">”</text>
+
+          <!-- Bottom Telemetry Caption -->
+          <rect x="120" y="276" width="360" height="28" rx="4" fill="#000000" stroke="#FFFF00" stroke-width="1.5"/>
+          <text x="300" y="294" fill="#FFFF00" font-family="monospace" font-size="13" text-anchor="middle" letter-spacing="2">
+            "KNOWLEDGE IS POWER // VER. 8.0"
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. PEOPLE AREA WITH LITTLE LOOPING VIDEO -->
+    <section aria-label="People Area" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-5 bg-black box-yellow-glow">
+      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-4 text-xs sm:text-sm tracking-widest uppercase">
+        <span class="font-bold">[ PEOPLE AREA // LIVE FEED ]</span>
+        <span id="channel-label" class="border border-[#FFFF00] rounded px-2 py-0.5 text-xs">CH-01: CHALLENGERS</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <!-- Little Video Frame (Interactive Looping Canvas Video Player) -->
+        <div class="w-full sm:w-56 flex-shrink-0 flex flex-col items-center">
+          <div class="w-full aspect-video border-2 border-[#FFFF00] rounded-lg overflow-hidden relative bg-black">
+            <canvas id="people-video-canvas" class="w-full h-full block"></canvas>
+            <!-- CRT Scanlines & REC Badge Overlay -->
+            <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
+            <div class="absolute top-1.5 left-2 flex items-center gap-1.5 bg-black/80 px-1.5 py-0.5 rounded border border-[#FFFF00]/60 pointer-events-none">
+              <span id="rec-dot" class="w-2 h-2 rounded-full bg-[#FFFF00] animate-ping"></span>
+              <span class="text-[10px] tracking-widest font-bold">LOOP</span>
+            </div>
+          </div>
+
+          <!-- Compact Video Controls -->
+          <div class="flex items-center justify-between w-full mt-2 gap-2">
+            <button id="toggle-video-btn" type="button" class="flex-1 border border-[#FFFF00] rounded px-2 py-1 text-xs uppercase tracking-wider hover:bg-[#FFFF00] hover:text-black transition-colors cursor-pointer font-bold">
+              PAUSE
+            </button>
+            <button id="switch-feed-btn" type="button" class="flex-1 border border-[#FFFF00] rounded px-2 py-1 text-xs uppercase tracking-wider hover:bg-[#FFFF00] hover:text-black transition-colors cursor-pointer font-bold">
+              NEXT CAM
+            </button>
+          </div>
+        </div>
+
+        <!-- People Roster / Community Status -->
+        <div class="flex-1 w-full flex flex-col justify-between gap-3">
+          <p class="text-sm sm:text-base leading-relaxed">
+            Welcome to the <span class="underline font-bold">People Area</span>. Watch the live retro broadcast of active Quote Challengers competing in Sector 8.0.
+          </p>
+
+          <ul class="space-y-1.5 text-xs sm:text-sm border-t border-[#FFFF00]/40 pt-2.5">
+            <li class="flex justify-between items-center">
+              <span>► USER_01: SOCRATES_80</span>
+              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">ONLINE</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>► USER_02: ADA_LOVELACE</span>
+              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">ONLINE</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>► USER_03: CYBER_BARD</span>
+              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">IN MATCH</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RETRO FOOTER -->
+  <footer class="w-full border-t border-[#FFFF00]/60 py-3 px-4 text-center text-xs tracking-widest uppercase">
+    QUOTE CHALLENGER 8.0 // ALL RIGHTS RESERVED // TERMINAL READY
+  </footer>
+
+  <!-- JAVASCRIPT FOR LIVE CLOCK & LOOPING PEOPLE VIDEO -->
+  <script>
+    (function () {
+      // ==========================================
+      // 1. LIVE CLOCK LOGIC (ANALOG + DIGITAL)
+      // ==========================================
+      const digitalTimeEl = document.getElementById('digital-time');
+      const digitalAmPmEl = document.getElementById('digital-ampm');
+      const digitalDateEl = document.getElementById('digital-date');
+      const hourHandEl = document.getElementById('hour-hand');
+      const minuteHandEl = document.getElementById('minute-hand');
+      const secondHandEl = document.getElementById('second-hand');
+
+      function updateClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+
+        // Analog angles
+        const secDeg = seconds * 6;
+        const minDeg = minutes * 6 + seconds * 0.1;
+        const hourDeg = ((hours % 12) * 30) + (minutes * 0.5);
+
+        if (secondHandEl) secondHandEl.setAttribute('transform', `rotate(${secDeg} 60 60)`);
+        if (minuteHandEl) minuteHandEl.setAttribute('transform', `rotate(${minDeg} 60 60)`);
+        if (hourHandEl) hourHandEl.setAttribute('transform', `rotate(${hourDeg} 60 60)`);
+
+        // Digital formatting (12-hour with AM/PM)
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        const displayHours = hours % 12 || 12;
+        const pad = (n) => String(n).padStart(2, '0');
+
+        if (digitalTimeEl) {
+          digitalTimeEl.textContent = `${pad(displayHours)}:${pad(minutes)}:${pad(seconds)}`;
+        }
+        if (digitalAmPmEl) {
+          digitalAmPmEl.textContent = `${ampm} // LOCAL SYSTEM TIME`;
+        }
+        if (digitalDateEl) {
+          const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+          digitalDateEl.textContent = now.toLocaleDateString('en-US', options).toUpperCase();
+        }
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // ==========================================
+      // 2. PEOPLE AREA LOOPING VIDEO CANVAS
+      // ==========================================
+      const canvas = document.getElementById('people-video-canvas');
+      const ctx = canvas.getContext('2d');
+      const toggleBtn = document.getElementById('toggle-video-btn');
+      const switchBtn = document.getElementById('switch-feed-btn');
+      const channelLabel = document.getElementById('channel-label');
+      const recDot = document.getElementById('rec-dot');
+
+      let isPlaying = true;
+      let currentChannel = 0;
+      let frameCount = 0;
+
+      const channels = [
+        { name: 'CH-01: CHALLENGERS', quote: '"TO BE OR NOT TO BE..."' },
+        { name: 'CH-02: ARENA DUEL', quote: '"CARPE DIEM // 8.0"' },
+        { name: 'CH-03: HALL OF FAME', quote: '"I THINK, THEREFORE I AM"' }
+      ];
+
+      // Responsive canvas sizing while preserving crisp rendering
+      function resizeVideoCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(240, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(135, Math.floor(rect.height * dpr));
+      }
+
+      window.addEventListener('resize', resizeVideoCanvas);
+      resizeVideoCanvas();
+
+      // Draw stylized retro pixel-art / vector characters having a quote showdown
+      function drawPersonAvatar(x, y, scale, bobOffset, facingRight, talking) {
+        ctx.save();
+        ctx.translate(x, y + bobOffset);
+        ctx.scale(facingRight ? scale : -scale, scale);
+
+        ctx.strokeStyle = '#FFFF00';
+        ctx.fillStyle = '#000000';
+        ctx.lineWidth = 2.5;
+
+        // Head
+        ctx.beginPath();
+        ctx.arc(0, -22, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Retro Visor / Glasses
+        ctx.fillStyle = '#FFFF00';
+        ctx.fillRect(2, -25, 8, 4);
+
+        // Animated Mouth when talking
+        if (talking) {
+          ctx.fillRect(3, -17, 5, 3);
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(3, -16);
+          ctx.lineTo(8, -16);
+          ctx.stroke();
+        }
+
+        // Torso
+        ctx.beginPath();
+        ctx.moveTo(-10, -8);
+        ctx.lineTo(10, -8);
+        ctx.lineTo(13, 16);
+        ctx.lineTo(-13, 16);
+        ctx.closePath();
+        ctx.fillStyle = '#000000';
+        ctx.fill();
+        ctx.stroke();
+
+        // Waving / Gesturing Arm
+        const armAngle = talking ? Math.sin(frameCount * 0.25) * 0.4 : 0;
+        ctx.save();
+        ctx.translate(6, -4);
+        ctx.rotate(armAngle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(14, -8);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function renderVideoFrame() {
+        if (isPlaying) {
+          frameCount++;
+        }
+
+        const w = canvas.width;
+        const h = canvas.height;
+
+        // Pure black background
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle animated background grid
+        ctx.strokeStyle = 'rgba(255, 255, 0, 0.18)';
+        ctx.lineWidth = 1;
+        const gridSpacing = Math.max(16, Math.floor(w / 14));
+        const shift = (frameCount * 0.6) % gridSpacing;
+
+        for (let gx = -gridSpacing + shift; gx < w; gx += gridSpacing) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += gridSpacing) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        // Stage Floor Line
+        const floorY = h * 0.76;
+        ctx.strokeStyle = '#FFFF00';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(10, floorY);
+        ctx.lineTo(w - 10, floorY);
+        ctx.stroke();
+
+        // Scale avatars proportionally to canvas height
+        const avatarScale = h / 135;
+        const leftSpeakerTalking = Math.floor(frameCount / 45) % 2 === 0;
+        const bob1 = Math.sin(frameCount * 0.12) * 2.5;
+        const bob2 = Math.cos(frameCount * 0.12) * 2.5;
+
+        // Draw two challengers in the People video feed
+        drawPersonAvatar(w * 0.3, floorY - 16 * avatarScale, avatarScale, bob1, true, leftSpeakerTalking);
+        drawPersonAvatar(w * 0.7, floorY - 16 * avatarScale, avatarScale, bob2, false, !leftSpeakerTalking);
+
+        // Floating Quote Bubble between them
+        const bubbleW = w * 0.54;
+        const bubbleH = h * 0.22;
+        const bubbleX = (w - bubbleW) / 2;
+        const bubbleY = h * 0.14 + Math.sin(frameCount * 0.08) * 2;
+
+        ctx.fillStyle = '#000000';
+        ctx.strokeStyle = '#FFFF00';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(bubbleX, bubbleY, bubbleW, bubbleH);
+        ctx.strokeRect(bubbleX, bubbleY, bubbleW, bubbleH);
+
+        // Quote text inside video
+        ctx.fillStyle = '#FFFF00';
+        ctx.font = `bold ${Math.max(10, Math.floor(h * 0.085))}px "Share Tech Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(channels[currentChannel].quote, w / 2, bubbleY + bubbleH / 2);
+
+        // Bottom timecode bar inside video
+        ctx.fillStyle = '#FFFF00';
+        ctx.font = `${Math.max(9, Math.floor(h * 0.075))}px monospace`;
+        ctx.textAlign = 'right';
+        const simSec = String(Math.floor(frameCount / 60) % 60).padStart(2, '0');
+        const simFrame = String(frameCount % 60).padStart(2, '0');
+        ctx.fillText(`TC 00:08:${simSec}:${simFrame}`, w - 8, h - 8);
+
+        requestAnimationFrame(renderVideoFrame);
+      }
+
+      // Interactive Controls for the People Video
+      toggleBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        toggleBtn.textContent = isPlaying ? 'PAUSE' : 'PLAY';
+        recDot.style.animationPlayState = isPlaying ? 'running' : 'paused';
+      });
+
+      switchBtn.addEventListener('click', () => {
+        currentChannel = (currentChannel + 1) % channels.length;
+        channelLabel.textContent = channels[currentChannel].name;
+      });
+
+      // Start looping video animation
+      renderVideoFrame();
+    })();
+  </script>
+</body>
+</html>
