@@ -3,300 +3,232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quote Challenger 8.0</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Retro Monospace & Arcade Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <title>Quote Challenge by: QC Challenger</title>
   <style>
+    /* =====================================================================
+       === EASY-SWAP LOWER WALLPAPER & THEME CONTROLS (EDIT HERE FIRST) ===
+       ===================================================================== */
+    :root {
+      /* Swap the URL below to change the lower section wallpaper anytime */
+      --lower-wallpaper: url('images/lower-lobby-wallpaper.jpg');
+      --lower-overlay-tint: rgba(10, 12, 20, 0.72);
+      --accent-gold: #e5b84b;
+      --accent-red: #b8292f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #000000;
-      color: #FFFF00;
-      font-family: 'Share Tech Mono', monospace;
-      overflow-x: hidden;.
+      background-color: #090a0f;
+      color: #f4f1ea;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
     }
 
-    .font-arcade {
-      font-family: 'Press Start 2P', monospace;
-    }
-
-    @keyframes marqueeScroll {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .marquee-track {
+    /* =====================================================================
+       TOP ENTRANCE & OVERLAID #CLOCK BANNER (LOCKED / GOOD TO GO)
+       ===================================================================== */
+    .top-entrance {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: url('images/theater-top-entrance.jpg') center center / cover no-repeat;
       display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border-bottom: 3px solid var(--accent-gold);
     }
 
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
+    .welcome-banner {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 100%);
+      padding: 14px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.4);
     }
 
-    .crt-scanlines {
-      background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%,
-        rgba(0, 0, 0, 0.45) 50%
-      );
-      background-size: 100% 4px;
+    .welcome-banner h1 {
+      font-size: clamp(1.3rem, 3vw, 2.1rem);
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
-    .yellow-glow {
-      text-shadow: 0 0 8px rgba(255, 255, 0, 0.65);
+    #clock {
+      margin-top: 6px;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
     }
 
-    .box-yellow-glow {
-      box-shadow: 0 0 15px rgba(255, 255, 0, 0.2), inset 0 0 10px rgba(255, 255, 0, 0.1);
+    /* =====================================================================
+       LOWER LOBBY SECTION (USES --lower-wallpaper FROM :root ABOVE)
+       ===================================================================== */
+    .lower-lobby-section {
+      position: relative;
+      width: 100%;
+      padding: 32px 20px 60px;
+      /* Pulls directly from --lower-wallpaper at the top of <style> */
+      background-image:
+        linear-gradient(var(--lower-overlay-tint), var(--lower-overlay-tint)),
+        var(--lower-wallpaper);
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
     }
 
-    .mp4-yellow-frame {
-      border: 3px solid #FFFF00;
-      border-radius: 0.5rem;
-      box-shadow: 0 0 12px rgba(255, 255, 0, 0.35);
-      background-color: #000000;
+    .lobby-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       2 MP4 VIDEO SLOTS ABOVE THE LOWER PICS
+       ===================================================================== */
+    .mp4-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .mp4-slot-card {
+      background: rgba(15, 17, 26, 0.88);
+      border: 2px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .mp4-slot-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
       display: block;
+      border-radius: 6px;
+      background: #000;
+      object-fit: cover;
+    }
+
+    .mp4-caption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    /* =====================================================================
+       LOWER PICS / ART DECO LOBBY DOORS
+       ===================================================================== */
+    .lower-pics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .door-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(18, 20, 30, 0.9);
+      border: 2px solid rgba(229, 184, 75, 0.65);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .door-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 26px rgba(229, 184, 75, 0.25);
+    }
+
+    .door-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .door-label {
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: #f4f1ea;
+      background: linear-gradient(90deg, #1b1e2b, #2a181d, #1b1e2b);
+      border-top: 1px solid rgba(229, 184, 75, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .mp4-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+      .lower-lobby-section {
+        background-attachment: scroll;
+      }
     }
   </style>
 </head>
-<body class="bg-black text-[#FFFF00] min-h-screen flex flex-col justify-between selection:bg-[#FFFF00] selection:text-black">
+<body>
 
-  <!-- 1. TOP SCROLLING BANNER -->
-  <header class="w-full border-b-2 border-[#FFFF00] bg-black py-3 overflow-hidden marquee-wrapper relative z-10">
-    <div class="marquee-track">
-      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
-        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ THINK HARD YOU'VE SEEN OR HEARD THIS BEFORE ★
-      </span>
-      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
-        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ IT'S AT THE TIP OF YOUR TONGUE ★
-      </span>
-      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
-        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ DIG DEEP YOU'RE ABOUT TO FIND OUT ★
-      </span>
-      <span class="font-arcade text-sm sm:text-lg md:text-xl tracking-widest uppercase px-8 yellow-glow whitespace-nowrap">
-        ★ WELCOME TO QUOTE CHALLENGER 8.0 ★ SYSTEM ONLINE ★ YOU DON'T KNOW WHAT YOU THINK YOU KNOW ★
-      </span>
+  <!-- ===================================================================
+       TOP ENTRANCE + LIVE CLOCK BANNER
+       =================================================================== -->
+  <header class="top-entrance">
+    <div class="welcome-banner">
+      <h1>Quote Challenge &bull; By: QC Challenger</h1>
+      <div id="clock">Loading Lobby Time...</div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="w-full max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-8 flex-grow">
+  <!-- ===================================================================
+       LOWER WALLPAPER SECTION (CHANGE IMAGE IN :root --lower-wallpaper)
+       =================================================================== -->
+  <main class="lower-lobby-section" id="lower-wallpaper-zone">
+    <div class="lobby-inner">
 
-    <!-- 2. PROMINENT LIVE CLOCK (ANALOG + DIGITAL) -->
-    <section aria-label="System Clock" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-5 bg-black box-yellow-glow flex flex-col items-center">
-      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-4 text-xs sm:text-sm tracking-widest uppercase">
-        <span>[ CHRONOMETER // V8.0 ]</span>
-        <span id="clock-status" class="animate-pulse">● SYNCED</span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 w-full">
-        <!-- Analog Vector Clock -->
-        <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0">
-          <svg viewBox="0 0 120 120" class="w-full h-full">
-            <circle cx="60" cy="60" r="56" fill="#000000" stroke="#FFFF00" stroke-width="3" />
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#FFFF00" stroke-width="1" stroke-dasharray="2 4" />
-            <g stroke="#FFFF00" stroke-width="2.5">
-              <line x1="60" y1="8" x2="60" y2="16" />
-              <line x1="60" y1="104" x2="60" y2="112" />
-              <line x1="8" y1="60" x2="16" y2="60" />
-              <line x1="104" y1="60" x2="112" y2="60" />
-            </g>
-            <line id="hour-hand" x1="60" y1="60" x2="60" y2="30" stroke="#FFFF00" stroke-width="4" stroke-linecap="round" />
-            <line id="minute-hand" x1="60" y1="60" x2="60" y2="18" stroke="#FFFF00" stroke-width="2.5" stroke-linecap="round" />
-            <line id="second-hand" x1="60" y1="65" x2="60" y2="14" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
-            <circle cx="60" cy="60" r="4" fill="#FFFF00" />
-          </svg>
+      <!-- 2 MP4 SLOTS DIRECTLY ABOVE THE LOWER PICS -->
+      <section class="mp4-showcase-grid" aria-label="Featured Lobby Videos">
+        <!-- MP4 SLOT 1 -->
+        <div class="mp4-slot-card">
+          <video controls autoplay muted loop playsinline poster="images/mp4-poster-1.jpg">
+            <source src="videos/lobby-clip-1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="mp4-caption">Feature Reel 01</div>
         </div>
 
-        <!-- Digital Readout -->
-        <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
-          <div id="digital-time" class="font-arcade text-2xl sm:text-3xl md:text-4xl tracking-wider yellow-glow">
-            00:00:00
-          </div>
-          <div id="digital-ampm" class="text-sm sm:text-base tracking-widest mt-1 text-[#FFD700]">
-            -- --
-          </div>
-          <div id="digital-date" class="text-xs sm:text-sm tracking-widest mt-2 border border-[#FFFF00]/60 rounded px-2.5 py-1">
-            LOADING DATE...
-          </div>
+        <!-- MP4 SLOT 2 -->
+        <div class="mp4-slot-card">
+          <video controls autoplay muted loop playsinline poster="images/mp4-poster-2.jpg">
+            <source src="videos/lobby-clip-2.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="mp4-caption">Feature Reel 02</div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3. PICTURE DIRECTLY UNDERNEATH THE CLOCK -->
-    <section aria-label="Olmos Sanctuary Featured Artwork" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-4 bg-black box-yellow-glow flex flex-col items-center">
-      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 mb-3 text-xs sm:text-sm tracking-widest uppercase font-bold">
-        <span>[ PICTURE // OLMOS SANCTUARY ]</span>
-        <span>IMG_SLOT_01</span>
-      </div>
+      <!-- LOWER PICS / LOBBY DOORS -->
+      <section class="lower-pics-grid" aria-label="Game Entrances">
+        <a class="door-card" href="one-player.html">
+          <img src="images/door-one-player.jpg" alt="One Player Entrance" />
+          <div class="door-label">1-Player Challenge</div>
+        </a>
 
-      <div id="picture-slot" class="w-full max-w-sm rounded-lg overflow-hidden border-2 border-[#FFFF00] relative bg-black flex justify-center items-center">
-        <img
-          src="olmos.png"
-          alt="Olmos Sanctuary Artwork"
-          class="w-full h-auto block object-cover"
-        />
-      </div>
-    </section>
+        <a class="door-card" href="two-player.html">
+          <img src="images/door-two-player.jpg" alt="Two Player Entrance" />
+          <div class="door-label">2-Player Challenge</div>
+        </a>
 
-    <!-- 4. PEOPLE AREA WITH ESCAPE ROOM RUN GIF & MP4 -->
-    <section aria-label="People Area" class="w-full max-w-xl border-2 border-[#FFFF00] rounded-xl p-5 bg-black box-yellow-glow flex flex-col gap-5">
-      <div class="w-full flex justify-between items-center border-b border-[#FFFF00]/50 pb-2 text-xs sm:text-sm tracking-widest uppercase">
-        <span class="font-bold">[ PEOPLE AREA // ESCAPE ROOM RUN ]</span>
-        <span id="channel-label" class="border border-[#FFFF00] rounded px-2 py-0.5 text-xs">CAM-01: SAFETY VILLAGE</span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center gap-5">
-        <!-- Little GIF Frame -->
-        <div id="video-slot" class="w-full sm:w-56 flex-shrink-0 flex flex-col items-center">
-          <div class="w-full aspect-square border-2 border-[#FFFF00] rounded-lg overflow-hidden relative bg-black flex items-center justify-center">
-            <img
-              id="people-gif"
-              src="escape_room.gif"
-              alt="Escape Room Run - Safety Village"
-              onerror="this.onerror=null; this.src='https://placehold.co/400x400/000000/FFFF00?text=ESCAPE+ROOM+RUN';"
-              class="w-full h-full object-cover block"
-            />
-            <div class="crt-scanlines absolute inset-0 pointer-events-none"></div>
-            <div class="absolute top-1.5 left-2 flex items-center gap-1.5 bg-black/80 px-1.5 py-0.5 rounded border border-[#FFFF00]/60 pointer-events-none">
-              <span id="rec-dot" class="w-2 h-2 rounded-full bg-[#FFFF00] animate-ping"></span>
-              <span class="text-[10px] tracking-widest font-bold">LOOP</span>
-            </div>
-          </div>
-
-          <button id="restart-gif-btn" type="button" class="w-full mt-2 border border-[#FFFF00] rounded px-2 py-1 text-xs uppercase tracking-wider hover:bg-[#FFFF00] hover:text-black transition-colors cursor-pointer font-bold">
-            RESTART LOOP
-          </button>
-        </div>
-
-        <!-- People Roster / Community Status -->
-        <div class="flex-1 w-full flex flex-col justify-between gap-3">
-          <p class="text-sm sm:text-base leading-relaxed">
-            Welcome to the <span class="underline font-bold">People Area</span>. Live feed from the Safety Village escape room run in Sector 8.0: <span class="italic">"When you question, it slows you down."</span>
-          </p>
-
-          <ul class="space-y-1.5 text-xs sm:text-sm border-t border-[#FFFF00]/40 pt-2.5">
-            <li class="flex justify-between items-center">
-              <span>► RUNNER_01: ESCAPE_LEAD</span>
-              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">ACTIVE</span>
-            </li>
-            <li class="flex justify-between items-center">
-              <span>► RUNNER_02: VANGUARD_80</span>
-              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">ACTIVE</span>
-            </li>
-            <li class="flex justify-between items-center">
-              <span>► SECTOR: SAFETY_VILLAGE</span>
-              <span class="border border-[#FFFF00]/70 rounded px-1.5 text-xs">IN RUN</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Framed MP4 Video -->
-      <div class="w-full flex justify-center">
-        <video class="mp4-yellow-frame w-full" autoplay muted loop playsinline>
-          <source src="logans-run+HD.mp4" type="video/mp4">
-        </video>
-      </div>
-    </section>
-
-    <!-- 5. MAIN HUB RETURN LINKS -->
-    <nav aria-label="Main Hub Navigation" class="w-full max-w-xl flex flex-col items-center gap-4">
-      <a
-        href="https://jtack6769.github.io/Quote_challenge/"
-        class="w-full border-2 border-[#FFFF00] rounded-xl py-4 px-6 bg-black text-[#FFFF00] hover:bg-[#FFFF00] hover:text-black transition-all duration-200 box-yellow-glow flex flex-col sm:flex-row items-center justify-between gap-2 group cursor-pointer"
-      >
-        <span class="font-arcade text-xs sm:text-sm md:text-base tracking-wider uppercase yellow-glow group-hover:text-black">
-          ◄ ENTER / RETURN TO MAIN QUOTE CHALLENGE HUB
-        </span>
-        <span class="text-xs sm:text-sm tracking-widest border border-[#FFFF00] group-hover:border-black rounded px-2.5 py-1 font-bold">
-          [ LAUNCH ]
-        </span>
-      </a>
-
-      <a
-        href="https://jtack6769.github.io/qcevent/"
-        class="w-full border-2 border-[#FFFF00] rounded-xl py-4 px-6 bg-black text-[#FFFF00] hover:bg-[#FFFF00] hover:text-black transition-all duration-200 box-yellow-glow flex flex-col sm:flex-row items-center justify-between gap-2 group cursor-pointer"
-      >
-        <span class="font-arcade text-xs sm:text-sm md:text-base tracking-wider uppercase yellow-glow group-hover:text-black">
-          ◄ ENTER / GO TO THE DRIV-N-THEATER
-        </span>
-        <span class="text-xs sm:text-sm tracking-widest border border-[#FFFF00] group-hover:border-black rounded px-2.5 py-1 font-bold">
-          [ LAUNCH ]
-        </span>
-      </a>
-
-      <span class="text-xs tracking-widest text-[#FFFF00]/80">
-        APP LINK: https://jtack6769.github.io/quote-challenge-app/
-      </span>
-    </nav>
-
-  </main>
-
-  <!-- RETRO FOOTER -->
-  <footer class="w-full border-t border-[#FFFF00]/60 py-3 px-4 text-center text-xs tracking-widest uppercase">
-    QUOTE CHALLENGER 8.0 // ALL RIGHTS RESERVED // TERMINAL READY
-  </footer>
-
-  <!-- JAVASCRIPT FOR LIVE CLOCK & GIF RESTART CONTROL -->
-  <script>
-    (function () {
-      const digitalTimeEl = document.getElementById('digital-time');
-      const digitalAmPmEl = document.getElementById('digital-ampm');
-      const digitalDateEl = document.getElementById('digital-date');
-      const hourHandEl = document.getElementById('hour-hand');
-      const minuteHandEl = document.getElementById('minute-hand');
-      const secondHandEl = document.getElementById('second-hand');
-
-      function updateClock() {
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = now.getMinutes();
-        const seconds = now.getSeconds();
-
-        const secDeg = seconds * 6;
-        const minDeg = minutes * 6 + seconds * 0.1;
-        const hourDeg = ((hours % 12) * 30) + (minutes * 0.5);
-
-        if (secondHandEl) secondHandEl.setAttribute('transform', `rotate(${secDeg} 60 60)`);
-        if (minuteHandEl) minuteHandEl.setAttribute('transform', `rotate(${minDeg} 60 60)`);
-        if (hourHandEl) hourHandEl.setAttribute('transform', `rotate(${hourDeg} 60 60)`);
-
-        const ampm = hours >= 12 ? 'PM' : 'AM';
-        const displayHours = hours % 12 || 12;
-        const pad = (n) => String(n).padStart(2, '0');
-
-        if (digitalTimeEl) {
-          digitalTimeEl.textContent = `${pad(displayHours)}:${pad(minutes)}:${pad(seconds)}`;
-        }
-        if (digitalAmPmEl) {
-          digitalAmPmEl.textContent = `${ampm} // LOCAL SYSTEM TIME`;
-        }
-        if (digitalDateEl) {
-          const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
-          digitalDateEl.textContent = now.toLocaleDateString('en-US', options).toUpperCase();
-        }
-      }
-
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      const restartGifBtn = document.getElementById('restart-gif-btn');
-      const peopleGifEl = document.getElementById('people-gif');
-
-      if (restartGifBtn && peopleGifEl) {
-        restartGifBtn.addEventListener('click', () => {
-          const baseSrc = peopleGifEl.getAttribute('src').split('?')[0];
-          peopleGifEl.setAttribute('src', `${baseSrc}?t=${Date.now()}`);
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+        <a class="door-card" href="bonus.html">
+          <img src="images/door-bonus.jpg" alt="Bonus
