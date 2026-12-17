@@ -24,43 +24,7 @@ window.$RefreshSig$ = () => (type) => type;</script>
 if(window.self!==window.top){
   var s=document.createElement("script");s.src="/visual-edit-overlay.js";document.head.appendChild(s);
   
-}
-</script>
-  <script data-emergent-overlay="">/* Emergent preview error overlay. Injected inline by plugins/emergent-overlay.
-   Classic script on purpose: it must run even when the whole module graph fails. */
-(function () {
-  "use strict";
-  if (window.__EMERGENT_OVERLAY__) return;
-  window.__EMERGENT_OVERLAY__ = true;
-  window.__EMERGENT_OVERLAY_STATE__ = {
-    visible: false,
-    errors: [],
-    get splash() {
-      return !!document.querySelector("[data-emergent-splash]");
-    },
-  };
 
-  var BASE = "/";
-  var HMR_ENABLED = true;
-  var ROOT = "/app/frontend";
-  var RRWEB_MODE = "buffer";
-  // "hot" = vite custom-event channel; "http" = token-authenticated POSTs (craco/webpack).
-  var TRANSPORT = "hot";
-  var TOKEN = "";
-  // The bug FAB is a product surface with its own knob — recording and reporting
-  // work headlessly without it.
-  var FAB_MODE = "off";
-  // Opt-in for the fetch/XHR capture alone (EMERGENT_OVERLAY_NETWORK=on); absent or off leaves the
-  // natives untouched while the recorder and the button keep working.
-  var NETWORK_MODE = "on";
-  var MAX_ERRORS = 20;
-
-  var KINDS = {
-    compile: { badge: "Build error", tone: "warn", headline: "The latest code change didn't compile" },
-    runtime: { badge: "Runtime error", tone: "err", headline: "The app hit an error while running" },
-    rejection: { badge: "Unhandled rejection", tone: "err", headline: "A background operation failed" },
-    resource: { badge: "Load failure", tone: "neutral", headline: "Part of the app failed to load" },
-  };
 
   // If overlay code itself ever throws, disable the overlay permanently rather than
   // risk an error-event feedback loop or any interference with the host app.
